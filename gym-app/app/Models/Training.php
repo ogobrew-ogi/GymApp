@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\TrainingStatus;
+use App\Support\LocalTime;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -69,6 +70,17 @@ final class Training extends Model
     public function isRecurring(): bool
     {
         return $this->recurring_training_id !== null;
+    }
+
+    /**
+     * Short local-time label for messages, e.g. "Tue, Dec 1 · 18:00–19:00".
+     */
+    public function whenLabel(): string
+    {
+        $start = LocalTime::toLocal($this->start_time);
+        $end = LocalTime::toLocal($this->end_time);
+
+        return $start->format('D, M j · H:i').'–'.$end->format('H:i');
     }
 
     /**

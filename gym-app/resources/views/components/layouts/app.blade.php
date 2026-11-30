@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#111827">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="vapid-public-key" content="{{ config('webpush.public_key') }}">
     <title>{{ config('app.name') }}</title>
 
     <link rel="manifest" href="/manifest.webmanifest">
@@ -24,11 +26,12 @@
             {{ $slot }}
         </main>
 
-        {{-- Bottom nav: Home / Profile. History was removed — ended
+        {{-- Bottom nav: Home / Info / Profile. History was removed — ended
              trainings are deleted, nothing is archived. --}}
         <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 flex justify-around py-2"
              style="padding-bottom: env(safe-area-inset-bottom);">
             <a href="{{ route('trainings.index') }}" wire:navigate class="flex-1 text-center py-2 text-sm {{ request()->routeIs('trainings.*') ? 'text-brand font-semibold' : '' }}">Home</a>
+            <a href="{{ route('info') }}" wire:navigate class="flex-1 text-center py-2 text-sm {{ request()->routeIs('info') ? 'text-brand font-semibold' : '' }}">Info</a>
             <a href="{{ route('profile') }}" wire:navigate class="flex-1 text-center py-2 text-sm {{ request()->routeIs('profile', 'admin.*', 'password.change') ? 'text-brand font-semibold' : '' }}">Profile</a>
         </nav>
     </div>

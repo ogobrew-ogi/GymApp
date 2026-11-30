@@ -14,12 +14,14 @@ declare(strict_types=1);
 */
 
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\PushSubscriptionController;
 use App\Livewire\Admin\Announcements;
 use App\Livewire\Admin\GymClosures;
 use App\Livewire\Admin\RecurringTrainings;
 use App\Livewire\Admin\UserManagement;
 use App\Livewire\Auth\ChangePassword;
 use App\Livewire\Auth\Login;
+use App\Livewire\Info;
 use App\Livewire\Profile;
 use App\Livewire\Trainings\Create;
 use App\Livewire\Trainings\Edit;
@@ -34,6 +36,10 @@ Route::middleware('guest')->group(function (): void {
 Route::middleware('auth')->group(function (): void {
     Route::post('/logout', LogoutController::class)->name('logout');
 
+    // Called from the Profile screen's notifications button (JSON).
+    Route::post('/push/subscriptions', [PushSubscriptionController::class, 'store'])->name('push.subscribe');
+    Route::post('/push/subscriptions/delete', [PushSubscriptionController::class, 'destroy'])->name('push.unsubscribe');
+
     // Reachable even mid-forced-change, since it IS the forced-change screen.
     Route::get('/change-password', ChangePassword::class)->name('password.change');
 
@@ -43,6 +49,7 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/trainings/{training}', Show::class)->name('trainings.show');
         Route::get('/trainings/{training}/edit', Edit::class)->name('trainings.edit');
 
+        Route::get('/info', Info::class)->name('info');
         Route::get('/profile', Profile::class)->name('profile');
 
         // Admin-only — 'can:viewAny,...' matches the same policy check the

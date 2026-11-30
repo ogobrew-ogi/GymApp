@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Livewire\Admin;
 
 use App\Models\Announcement;
+use App\Models\User;
+use App\Services\PushNotifier;
 use App\Support\LocalTime;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
@@ -43,12 +45,20 @@ final class Announcements extends Component
         ];
     }
 
-    public function save(): void
+    public function save(PushNotifier $push): void
     {
         abort_unless(auth()->user()->is_admin, 403);
 
         $this->body = trim($this->body);
         $this->validate();
+
+        // Every active member's devices — not the admin who posted it.
+        $push->notifyUsers(
+            User::query()->where('is_active', true)->whereKeyNot(auth()->id())->pluck('id'),
+            'New announcement',
+            $this->body,
+            route('trainings.index', absolute: false),
+        );
 
         Announcement::query()->create([
             'message' => $this->body,

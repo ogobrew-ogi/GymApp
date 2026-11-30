@@ -1,4 +1,19 @@
 <div class="max-w-md mx-auto px-4 pt-4 pb-4 space-y-5">
+    {{-- Phones only, until installed or dismissed (resources/js/app.js). --}}
+    <div wire:ignore x-data="installHint" x-show="visible" x-cloak
+         class="bg-sky-50 border border-sky-200 rounded-2xl p-4 flex gap-3 items-start">
+        <img src="{{ asset('icons/icon-192.png') }}" alt="" class="w-10 h-10 rounded-lg shrink-0">
+        <div class="flex-1 min-w-0">
+            <p class="text-sm text-gray-800">Add Fight Dojo to your home screen and turn on notifications.</p>
+            <a href="{{ route('profile') }}#app" class="inline-block mt-1 text-sm font-medium text-brand">Show me how</a>
+        </div>
+        <button type="button" x-on:click="dismiss()" class="shrink-0 -m-2 p-2 text-gray-400" aria-label="Hide">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+            </svg>
+        </button>
+    </div>
+
     {{-- Announcements from admins. Each can be hidden on this device;
          the choice is remembered in localStorage when it's available. --}}
     @foreach ($this->announcements as $announcement)

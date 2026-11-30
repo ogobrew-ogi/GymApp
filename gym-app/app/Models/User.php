@@ -94,4 +94,14 @@ final class User extends Authenticatable
     {
         return $this->hasMany(GymClosure::class, 'created_by');
     }
+
+    /**
+     * Devices that turned push notifications on for this user.
+     *
+     * @return HasMany<PushSubscription, $this>
+     */
+    public function pushSubscriptions(): HasMany
+    {
+        return $this->hasMany(PushSubscription::class);
+    }
 }

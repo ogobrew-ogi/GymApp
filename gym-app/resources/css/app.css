@@ -4,6 +4,9 @@
 @source "../../resources/**/*.js";
 @source "../../app/Livewire/**/*.php";
 
+/* Alpine: hide until initialised, so nothing flashes on load. */
+[x-cloak] { display: none !important; }
+
 @theme {
     /*
      * Conceptual color roles from the UX/UI Specification (§5), mapped to

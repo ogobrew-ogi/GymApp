@@ -17,6 +17,8 @@ export default defineConfig({
             // network-first at runtime (see UX/UI Spec §17: staleness on
             // capacity/participation data is worse than a loading state).
             workbox: {
+                // Push + notification-click handlers (public/push-handler.js).
+                importScripts: ['/push-handler.js'],
                 globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest}'],
                 navigateFallback: null,
                 runtimeCaching: [
